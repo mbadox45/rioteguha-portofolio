@@ -29,15 +29,15 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
   // Data proyek dengan deskripsi dinamis multibahasa
   const projects = [
     { 
-      title: "E-Commerce Dashboard", 
+      title: "INL Edge Dashboard", 
       desc: {
-        en: "Modern analytics system featuring interactive charts, real-time inventory management, and payment gateway integration.",
-        id: "Sistem analytics modern dengan grafik interaktif, manajemen inventaris real-time, dan integrasi payment gateway."
+        en: "Modern analytics system with interactive charts, real-time sales & production data management, and KPBN CPO Price integration.",
+        id: "Sistem analytics modern dengan grafik interaktif, manajemen data penjualan & produksi secara real-time, dan integrasi Harga CPO KPBN."
       },
-      tech: ["Next.js", "Tailwind CSS", "Recharts", "Prisma"],
-      github: "https://github.com",
-      demo: "https://demo.com",
-      isFeatured: true 
+      tech: ["Vue.js", "Tailwind CSS", "Recharts", "Laravel", "PostgreSQL"],
+      github: "https://github.com/mbadox45/DashboardINL",
+      demo: "https://dashboard-inl.vercel.app/",
+      isFeatured: false 
     },
     { 
       title: "AI Image Generator", 

@@ -41,45 +41,81 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
   const skillCategories = [
     {
       title: "Frontend Development",
-      items: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Redux Toolkit"],
+      items: ["Vue.js", "Vite", "Next.js", "React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Redux Toolkit"],
     },
     {
       title: "Backend & Database",
-      items: ["Node.js", "Express", "RESTful API", "Prisma ORM", "MongoDB", "PostgreSQL"],
+      items: ["Laravel", "Python", "FastAPI", "Node.js", "Express", "RESTful API", "Prisma ORM", "MongoDB", "PostgreSQL", "MySQL"],
     },
     {
       title: "Tools & Ecosystem",
-      items: ["Git & GitHub", "VS Code", "Vercel", "Figma", "Postman", "Webpack"],
+      items: ["Git & GitHub", "VS Code", "Vercel", "Docker", "Postman", "Webpack"],
     },
   ];
 
   const experiences = {
     en: [
       {
-        role: "Senior Frontend Engineer",
-        company: "TechCorp",
-        period: "2024 - Present",
-        desc: "Spearheaded the web architecture migration from a legacy React CRA to Next.js App Router. Successfully enhanced core web vitals and boosted overall SEO performance by 40%.",
+        role: "Tax Specialist",
+        company: "Industri Nabati Lestari, PT",
+        period: "2025 - Present",
+        desc: "Responsible for managing and optimizing the company's tax-related processes, ensuring compliance with local and international tax regulations. Collaborate with cross-functional teams to implement efficient tax strategies and provide insights for financial planning.",
       },
       {
-        role: "Frontend Developer",
-        company: "Pixel Studio Digital",
-        period: "2022 - 2024",
-        desc: "Developed over 15+ interactive landing pages and internal client dashboards using React, Tailwind CSS, and third-party API integrations, with a core focus on fluid animations.",
+        role: "Software Engineer",
+        company: "Industri Nabati Lestari, PT",
+        period: "2021 - 2025",
+        desc: "Developed and maintained internal web applications for the company, focusing on performance optimization, responsive design, and user experience enhancements.  Implemented new features and resolved bugs in collaboration with cross-functional teams, ensuring timely delivery of high-quality software solutions.",
+      },
+      {
+        role: "Full Stack Developer",
+        company: "Indonesia Comnets Plus, PT",
+        period: "2019 - 2021",
+        desc: "Built and maintained web applications, collaborating with cross-functional teams to deliver high-quality software solutions. Implemented new features, optimized performance, and ensured responsive design across various devices.",
+      },
+      {
+        role: "IT Support",
+        company: "Infomedia Solusi Humanika, PT",
+        period: "2018 - 2019",
+        desc: "Provided technical support and troubleshooting for internal systems and applications. Assisted in the deployment and maintenance of IT infrastructure, ensuring smooth operation and minimal downtime for end-users.",
+      },
+      {
+        role: "RF Engineer",
+        company: "Global One Solusindo, PT",
+        period: "2018 - 2019",
+        desc: "Responsible for the design, implementation, and maintenance of radio frequency (RF) systems and components in 2G, 3G, and 4G networks. Collaborated with cross-functional teams to ensure optimal performance and reliability of RF solutions.",
       },
     ],
     id: [
       {
-        role: "Senior Frontend Engineer",
-        company: "TechCorp",
-        period: "2024 - Sekarang",
-        desc: "Memimpin migrasi arsitektur web dari React CRA lama ke Next.js App Router. Berhasil meningkatkan performa core web vitals halaman utama dan mendongkrak skor SEO sebesar 40%.",
+        role: "Tax Specialist",
+        company: "Industri Nabati Lestari, PT",
+        period: "2025 - Present",
+        desc: "Bertanggung jawab atas pengelolaan dan optimasi proses terkait pajak perusahaan, memastikan kepatuhan terhadap regulasi pajak lokal dan internasional. Bekerja sama dengan tim lintas fungsi untuk menerapkan strategi pajak yang efisien dan memberikan wawasan untuk perencanaan keuangan.",
       },
       {
-        role: "Frontend Developer",
-        company: "Pixel Studio Digital",
-        period: "2022 - 2024",
-        desc: "Membangun lebih dari 15+ landing page interaktif dan dashboard internal klien menggunakan React, Tailwind CSS, dan integrasi API pihak ketiga dengan penekanan pada animasi halus.",
+        role: "Software Engineer",
+        company: "Industri Nabati Lestari, PT",
+        period: "2021 - 2025",
+        desc: "Mengembangkan dan memelihara aplikasi web internal perusahaan, dengan fokus pada optimasi kinerja, desain responsif, dan peningkatan pengalaman pengguna. Mengimplementasikan fitur baru dan memperbaiki bug dalam kolaborasi dengan tim lintas fungsi, memastikan pengiriman solusi perangkat lunak berkualitas tinggi secara tepat waktu.",
+      },
+      {
+        role: "Full Stack Developer",
+        company: "Indonesia Comnets Plus, PT",
+        period: "2019 - 2021",
+        desc: "Membangun dan memelihara aplikasi web, bekerja sama dengan tim lintas fungsi untuk memberikan solusi perangkat lunak berkualitas tinggi. Mengimplementasikan fitur baru, mengoptimalkan kinerja, dan memastikan desain responsif di berbagai perangkat.",
+      },
+      {
+        role: "IT Support",
+        company: "Infomedia Solusi Humanika, PT",
+        period: "2018 - 2019",
+        desc: "Memberikan dukungan teknis dan pemecahan masalah untuk sistem dan aplikasi internal. Membantu dalam penyebaran dan pemeliharaan infrastruktur TI, memastikan operasi yang lancar dan waktu henti minimal bagi pengguna akhir.",
+      },
+      {
+        role: "RF Engineer",
+        company: "Global One Solusindo, PT",
+        period: "2018 - 2019",
+        desc: "Bertanggung jawab atas desain, implementasi, dan pemeliharaan sistem dan komponen frekuensi radio (RF) pada jaringan 2G, 3G, dan 4G Huawei Infrastructure. Bekerja sama dengan tim lintas fungsi untuk memastikan kinerja dan keandalan solusi RF yang optimal.",
       },
     ]
   };

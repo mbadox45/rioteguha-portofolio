@@ -6,9 +6,10 @@ import { ArrowRight, MessageSquare } from "lucide-react";
 // Definisikan interface props untuk menerima parameter bahasa dari komponen induk
 interface HomeSectionProps {
   lang: "en" | "id";
+  onNavigate: (section: string) => void;
 }
 
-export default function HomeSection({ lang }: Readonly<HomeSectionProps>) {
+export default function HomeSection({ lang, onNavigate }: Readonly<HomeSectionProps>) {
   // Kumpulan data teks dalam 2 versi bahasa
   const content = {
     en: {
@@ -104,6 +105,7 @@ export default function HomeSection({ lang }: Readonly<HomeSectionProps>) {
         <motion.button 
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
+          onClick={() => onNavigate("projects")}
           className="group px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-600 hover:to-violet-700 text-white rounded-xl font-medium shadow-lg shadow-cyan-500/20 dark:shadow-violet-500/10 hover:shadow-xl transition-all duration-300 flex items-center gap-2"
         >
           {t.btnProjects}
@@ -113,6 +115,7 @@ export default function HomeSection({ lang }: Readonly<HomeSectionProps>) {
         <motion.button 
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
+          onClick={() => onNavigate("contact")}
           className="group px-6 py-3.5 rounded-xl font-medium bg-zinc-500/5 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-zinc-800 dark:text-zinc-200 transition-all duration-300 shadow-sm flex items-center gap-2"
         >
           {t.btnContact}

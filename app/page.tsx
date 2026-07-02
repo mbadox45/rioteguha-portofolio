@@ -35,7 +35,7 @@ export default function Home() {
             variants={pageVariants}
             className="max-w-4xl mx-auto w-full"
           >
-            {activeSection === "home" && <HomeSection lang={lang} />}
+            {activeSection === "home" && <HomeSection lang={lang} onNavigate={setActiveSection} />}
             {activeSection === "about" && <AboutSection lang={lang}/>}
             {activeSection === "projects" && <ProjectsSection lang={lang} />}
             {activeSection === "contact" && <ContactSection lang={lang} />}
