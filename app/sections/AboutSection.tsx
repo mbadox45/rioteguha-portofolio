@@ -120,11 +120,10 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
     ]
   };
 
-  // Mengambil teks berdasarkan prop bahasa yang dilempar dari parent component
   const t = content[lang];
 
   return (
-    <div className="space-y-14 py-6 max-w-4xl relative">
+    <div className="space-y-14 py-6 max-w-4xl relative select-none">
       {/* Efek glow ambient lembut di latar belakang */}
       <div className="absolute top-1/3 -right-20 w-64 h-64 bg-cyan-500/5 rounded-full blur-[90px] pointer-events-none" />
 
@@ -133,7 +132,7 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
         <span className="text-cyan-500 font-semibold tracking-wider uppercase text-xs mb-2 block drop-shadow-[0_0_8px_rgba(34,211,238,0.2)]">
           {t.badge}
         </span>
-        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8">
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8 bg-gradient-to-r from-zinc-50 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
           {t.title}
         </h2>
       </div>
@@ -141,36 +140,36 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
       {/* 1. MY STORY (GRID LAYOUT) */}
       <div className="grid md:grid-cols-3 gap-8 items-start">
         <div className="md:col-span-2 space-y-4">
-          <div className="flex items-center gap-2.5 text-zinc-800 dark:text-zinc-200 font-bold text-lg mb-2">
+          <div className="flex items-center gap-2.5 text-zinc-200 font-bold text-lg mb-2">
             <User size={20} className="text-cyan-500" />
             <h3>{t.storyTitle}</h3>
           </div>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-zinc-400 leading-relaxed">
             {t.storyP1}
           </p>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-zinc-400 leading-relaxed">
             {t.storyP2}
           </p>
         </div>
 
         {/* Concise Personal Info Sidebar */}
-        <div className="p-5 rounded-2xl bg-zinc-500/5 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-4 shadow-sm">
-          <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+        <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4 shadow-sm">
+          <div className="text-xs font-bold uppercase tracking-wider text-zinc-500">
             {t.personalInfo}
           </div>
           <div className="space-y-3 text-sm">
             <div>
-              <span className="text-zinc-400 block text-xs">{t.location}</span>
-              <span className="font-medium text-zinc-700 dark:text-zinc-300">Medan, Indonesia</span>
+              <span className="text-zinc-500 block text-xs">{t.location}</span>
+              <span className="font-medium text-zinc-300">Medan, Indonesia</span>
             </div>
             <div>
-              <span className="text-zinc-400 block text-xs">Email</span>
-              <span className="font-medium text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer break-all">rioteguhard@gmail.com</span>
+              <span className="text-zinc-500 block text-xs">Email</span>
+              <span className="font-medium text-cyan-400 hover:underline cursor-pointer break-all">rioteguhard@gmail.com</span>
             </div>
             <div>
-              <span className="text-zinc-400 block text-xs">{t.education}</span>
-              <span className="font-medium text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 mt-0.5">
-                <GraduationCap size={16} className="text-zinc-400" />
+              <span className="text-zinc-500 block text-xs">{t.education}</span>
+              <span className="font-medium text-zinc-300 flex items-center gap-1.5 mt-0.5">
+                <GraduationCap size={16} className="text-zinc-500" />
                 {t.degree}
               </span>
             </div>
@@ -180,7 +179,7 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
 
       {/* 2. SKILLS CATEGORIES */}
       <div className="space-y-6">
-        <div className="flex items-center gap-2.5 text-zinc-800 dark:text-zinc-200 font-bold text-lg">
+        <div className="flex items-center gap-2.5 text-zinc-200 font-bold text-lg">
           <Cpu size={20} className="text-cyan-400" />
           <h3>{t.skillsTitle}</h3>
         </div>
@@ -189,16 +188,16 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
           {skillCategories.map((category, idx) => (
             <div 
               key={idx} 
-              className="p-5 rounded-2xl bg-zinc-500/5 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/60 shadow-sm"
+              className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/60 shadow-sm"
             >
-              <h4 className="text-sm font-bold text-zinc-700 dark:text-zinc-300 mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+              <h4 className="text-sm font-bold text-zinc-300 mb-3 border-b border-zinc-800 pb-2">
                 {category.title}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {category.items.map((skill, index) => (
                   <span 
                     key={index} 
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-cyan-400/40 dark:hover:border-fuchsia-500/40 transition-colors shadow-2xs"
+                    className="px-2.5 py-1 rounded-lg bg-zinc-800/40 border border-zinc-800 text-xs font-medium text-zinc-400 hover:border-fuchsia-500/40 transition-colors shadow-2xs"
                   >
                     {skill}
                   </span>
@@ -211,27 +210,27 @@ export default function AboutSection({ lang }: Readonly<AboutSectionProps>) {
 
       {/* 3. TIMELINE LAYOUT EXPERIENCE */}
       <div className="space-y-6">
-        <div className="flex items-center gap-2.5 text-zinc-800 dark:text-zinc-200 font-bold text-lg">
+        <div className="flex items-center gap-2.5 text-zinc-200 font-bold text-lg">
           <Briefcase size={20} className="text-violet-500" />
           <h3>{t.experienceTitle}</h3>
         </div>
 
-        <div className="border-l-2 border-cyan-500/30 dark:border-cyan-400/20 pl-6 space-y-8 ml-3">
+        <div className="border-l-2 border-cyan-400/20 pl-6 space-y-8 ml-3">
           {experiences[lang].map((exp, index) => (
             <div key={index} className="relative group">
               {/* Timeline Bullet Node */}
-              <div className="absolute -left-[32px] top-1.5 w-3 h-3 bg-zinc-200 dark:bg-zinc-800 border-2 border-cyan-500 dark:border-cyan-400 rounded-full group-hover:bg-cyan-500 transition-colors shadow-[0_0_8px_rgba(34,211,238,0.4)]" />
+              <div className="absolute -left-[32px] top-1.5 w-3 h-3 bg-zinc-800 border-2 border-cyan-400 rounded-full group-hover:bg-cyan-500 transition-colors shadow-[0_0_8px_rgba(34,211,238,0.4)]" />
               
               <div className="space-y-1">
-                <h4 className="font-bold text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+                <h4 className="font-bold text-lg text-zinc-100 group-hover:text-cyan-400 transition-colors">
                   {exp.role}
                 </h4>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400 dark:text-zinc-500 font-medium">
-                  <span className="text-zinc-700 dark:text-zinc-300 font-semibold">{exp.company}</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-500 font-medium">
+                  <span className="text-zinc-300 font-semibold">{exp.company}</span>
                   <span>—</span>
                   <span>{exp.period}</span>
                 </div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-2.5 max-w-2xl">
+                <p className="text-sm text-zinc-400 leading-relaxed mt-2.5 max-w-2xl">
                   {exp.desc}
                 </p>
               </div>

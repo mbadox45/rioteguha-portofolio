@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen bg-zinc-950 flex flex-col md:flex-row">
       <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} lang={lang} setLang={setLang} />
       
       {/* Main Content Area */}

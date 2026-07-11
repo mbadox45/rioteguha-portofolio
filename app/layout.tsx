@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-300 min-h-screen select-none`}>
+    <html lang="en" suppressHydrationWarning className="dark" style={{ colorScheme: "dark" }}>
+      <body className={`${inter.className} bg-zinc-950 text-zinc-50 transition-colors duration-300 min-h-screen select-none`}>
         <ThemeProvider 
           attribute="class" 
           defaultTheme="system" 

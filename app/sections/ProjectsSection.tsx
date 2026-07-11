@@ -64,7 +64,7 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
   ];
 
   return (
-    <div className="py-6 max-w-4xl relative">
+    <div className="py-6 max-w-4xl relative select-none">
       {/* Glow effect dekoratif di latar belakang */}
       <div className="absolute -top-12 -left-12 w-64 h-64 bg-fuchsia-500/5 rounded-full blur-[80px] pointer-events-none" />
 
@@ -73,10 +73,10 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
         <span className="text-cyan-500 font-semibold tracking-wider uppercase text-xs mb-2 block drop-shadow-[0_0_8px_rgba(34,211,238,0.2)]">
           {t.badge}
         </span>
-        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-zinc-50 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
           {t.title}
         </h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-xl leading-relaxed">
+        <p className="text-sm text-zinc-400 mt-2 max-w-xl leading-relaxed">
           {t.description}
         </p>
       </div>
@@ -86,29 +86,29 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
         {projects.map((project, i) => (
           <div 
             key={i} 
-            className={`group relative p-6 rounded-2xl bg-zinc-500/5 dark:bg-zinc-900/40 border transition-all duration-300 shadow-sm flex flex-col justify-between hover:-translate-y-1 ${
+            className={`group relative p-6 rounded-2xl bg-zinc-900/40 border transition-all duration-300 shadow-sm flex flex-col justify-between hover:-translate-y-1 ${
               project.isFeatured 
-                ? "border-cyan-500/30 dark:border-cyan-400/30 shadow-[0_0_20px_rgba(34,211,238,0.05)]" 
-                : "border-zinc-200 dark:border-zinc-800 hover:border-cyan-400/50 dark:hover:border-fuchsia-500/50"
+                ? "border-cyan-400/30 shadow-[0_0_20px_rgba(34,211,238,0.05)]" 
+                : "border-zinc-800 hover:border-fuchsia-500/50"
             }`}
           >
             <div>
               {/* Bagian Top Card: Icon Folder & Meta Info */}
               <div className="flex justify-between items-center mb-5">
-                <Folder size={24} className={project.isFeatured ? "text-cyan-500" : "text-zinc-400 group-hover:text-cyan-400 transition-colors"} />
+                <Folder size={24} className={project.isFeatured ? "text-cyan-500" : "text-zinc-500 group-hover:text-cyan-400 transition-colors"} />
                 
                 {project.isFeatured && (
-                  <span className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded-full">
+                  <span className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full">
                     {t.featured}
                   </span>
                 )}
               </div>
 
               {/* Judul & Deskripsi Proyek */}
-              <h3 className="text-xl font-bold mb-3 bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-zinc-50 dark:via-zinc-200 dark:to-zinc-300 bg-clip-text text-transparent group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+              <h3 className="text-xl font-bold mb-3 bg-gradient-to-r from-zinc-50 via-zinc-200 to-zinc-300 bg-clip-text text-transparent group-hover:text-cyan-400 transition-colors">
                 {project.title}
               </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-6 leading-relaxed">
+              <p className="text-zinc-400 text-sm mb-6 leading-relaxed">
                 {project.desc[lang]}
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
                 {project.tech.map((t, index) => (
                   <span 
                     key={index} 
-                    className="text-[11px] font-medium px-2.5 py-1 bg-zinc-500/5 dark:bg-zinc-800/60 border border-zinc-200/30 dark:border-zinc-700/30 rounded-md text-zinc-500 dark:text-zinc-400"
+                    className="text-[11px] font-medium px-2.5 py-1 bg-zinc-800/60 border border-zinc-700/30 rounded-md text-zinc-400"
                   >
                     {t}
                   </span>
@@ -128,12 +128,12 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
               </div>
 
               {/* Tautan Eksternal */}
-              <div className="flex items-center gap-4 border-t border-zinc-200/50 dark:border-zinc-800/50 pt-4">
+              <div className="flex items-center gap-4 border-t border-zinc-800/50 pt-4">
                 <a 
                   href={project.github} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition-colors"
                 >
                   <GitGraph size={15} />
                   Repository
@@ -142,7 +142,7 @@ export default function ProjectsSection({ lang }: Readonly<ProjectsSectionProps>
                   href={project.demo} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline transition-colors ml-auto"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:underline transition-colors ml-auto"
                 >
                   Live Demo
                   <ExternalLink size={14} />

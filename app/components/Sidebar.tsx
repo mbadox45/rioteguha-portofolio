@@ -1,11 +1,10 @@
 // app/components/Sidebar.tsx
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "next-themes";
-import { Home, User, Briefcase, Mail, Sun, Moon, Menu, X, Languages } from "lucide-react";
+import { Home, User, Briefcase, Mail, Menu, X, Languages } from "lucide-react";
 
-// Tambahkan definisi lang dan setLang ke dalam props agar bisa dikendalikan secara global
+// Definisikan interface props agar bisa dikendalikan secara global dari root page
 interface SidebarProps {
   activeSection: string;
   setActiveSection: (section: string) => void;
@@ -18,21 +17,10 @@ interface SidebarContentProps extends SidebarProps {
 }
 
 function SidebarContent({ activeSection, setActiveSection, lang, setLang, setIsOpen }: Readonly<SidebarContentProps>) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setMounted(true);
-    }, 0);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   // Teks menu navigasi dalam 2 versi bahasa
   const labels = {
-    en: { home: "Home", about: "About", projects: "Projects", contact: "Contact", mode: "Mode" },
-    id: { home: "Beranda", about: "Tentang", projects: "Proyek", contact: "Kontak", mode: "Mode" }
+    en: { home: "Home", about: "About", projects: "Projects", contact: "Contact" },
+    id: { home: "Beranda", about: "Tentang", projects: "Proyek", contact: "Kontak" }
   };
 
   const menuItems = [
@@ -43,10 +31,10 @@ function SidebarContent({ activeSection, setActiveSection, lang, setLang, setIsO
   ];
 
   return (
-    <div className="relative flex flex-col h-full justify-between p-6 bg-transparent backdrop-blur-sm">
+    <div className="relative flex flex-col h-full justify-between p-6 bg-zinc-950">
       
-      {/* Border Hologram */}
-      <div className="hidden md:block absolute top-0 right-0 h-full w-[2px] bg-gradient-to-b from-cyan-400 via-fuchsia-500 to-violet-600 opacity-60 dark:opacity-40 shadow-[0_0_10px_rgba(34,211,238,0.5)] dark:shadow-[0_0_15px_rgba(168,85,247,0.4)]" />
+      {/* Border Hologram Samping */}
+      <div className="hidden md:block absolute top-0 right-0 h-full w-[2px] bg-gradient-to-b from-cyan-400 via-fuchsia-500 to-violet-600 opacity-40 shadow-[0_0_15px_rgba(168,85,247,0.4)]" />
 
       {/* Logo */}
       <div>
@@ -69,14 +57,14 @@ function SidebarContent({ activeSection, setActiveSection, lang, setLang, setIsO
               }}
               className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all group relative ${
                 isActive 
-                  ? "text-cyan-500 dark:text-cyan-400 font-semibold" 
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  ? "text-cyan-400 font-semibold" 
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeIndicator"
-                  className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-fuchsia-500/10 dark:from-cyan-500/20 dark:to-fuchsia-500/10 rounded-xl border border-cyan-500/30 dark:border-cyan-400/30 shadow-[inset_0_0_8px_rgba(34,211,238,0.2)]"
+                  className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-fuchsia-500/10 rounded-xl border border-cyan-400/30 shadow-[inset_0_0_8px_rgba(34,211,238,0.2)]"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -87,36 +75,20 @@ function SidebarContent({ activeSection, setActiveSection, lang, setLang, setIsO
         })}
       </nav>
 
-      {/* CONTROLS (Language & Theme Toggle) */}
+      {/* CONTROLS (Language Switcher Only) */}
       <div className="flex flex-col gap-3">
-        {/* --- TOMBOL PENGUBAH BAHASA (LANGUAGE SWITCHER) --- */}
         <button
           onClick={() => setLang(lang === "en" ? "id" : "en")}
-          className="flex items-center justify-between p-3 rounded-xl bg-zinc-500/5 dark:bg-zinc-800/40 border border-zinc-200/50 dark:border-zinc-700/30 text-zinc-700 dark:text-zinc-300 hover:border-cyan-400/50 dark:hover:border-fuchsia-500/50 transition-all min-h-[44px] shadow-sm"
+          className="flex items-center justify-between p-3 rounded-xl bg-zinc-800/40 border border-zinc-700/30 text-zinc-300 hover:border-fuchsia-500/50 transition-all min-h-[44px] shadow-sm"
         >
-          <span className="text-xs font-medium tracking-wide uppercase opacity-70">{lang === 'en' ? 'Language' : 'Bahasa'}</span>
-          <div className="flex items-center gap-1.5 text-cyan-500 dark:text-cyan-400 font-semibold text-xs">
+          <span className="text-xs font-medium tracking-wide uppercase opacity-70">
+            {lang === 'en' ? 'Language' : 'Bahasa'}
+          </span>
+          <div className="flex items-center gap-1.5 text-cyan-400 font-semibold text-xs">
             <Languages size={16} />
             <span>{lang === "en" ? "EN" : "ID"}</span>
           </div>
         </button>
-
-        {/* --- TOMBOL THEME TOGGLE --- */}
-        {/* <button
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          className="flex items-center justify-between p-3 rounded-xl bg-zinc-500/5 dark:bg-zinc-800/40 border border-zinc-200/50 dark:border-zinc-700/30 text-zinc-700 dark:text-zinc-300 hover:border-cyan-400/50 dark:hover:border-fuchsia-500/50 transition-all min-h-[44px] shadow-sm"
-        >
-          <span className="text-xs font-medium tracking-wide uppercase opacity-70">{labels[lang].mode}</span>
-          {mounted ? (
-            resolvedTheme === "dark" ? (
-              <Sun size={18} className="text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
-            ) : (
-              <Moon size={18} className="text-violet-500 drop-shadow-[0_0_6px_rgba(139,92,246,0.4)]" />
-            )
-          ) : (
-            <div className="w-[18px] h-[18px]" />
-          )}
-        </button> */}
       </div>
 
     </div>
@@ -134,9 +106,14 @@ export default function Sidebar({ activeSection, setActiveSection, lang, setLang
       </aside>
 
       {/* Mobile Header */}
-      <header className="md:hidden fixed top-0 left-0 w-full bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md z-40 border-b border-zinc-200/80 dark:border-zinc-800/50 p-4 flex justify-between items-center">
-        <h1 className="text-lg font-bold bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">PORTFOLIO.</h1>
-        <button onClick={() => setIsOpen(!isOpen)} className="text-zinc-800 dark:text-zinc-200 p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+      <header className="md:hidden fixed top-0 left-0 w-full bg-zinc-950/80 backdrop-blur-md z-40 border-b border-zinc-800/50 p-4 flex justify-between items-center">
+        <h1 className="text-lg font-bold bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
+          PORTFOLIO.
+        </h1>
+        <button 
+          onClick={() => setIsOpen(!isOpen)} 
+          className="text-zinc-200 p-1 rounded-lg hover:bg-zinc-800 transition-colors"
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </header>
@@ -149,7 +126,7 @@ export default function Sidebar({ activeSection, setActiveSection, lang, setLang
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "tween", duration: 0.3 }}
-            className="md:hidden fixed top-0 left-0 h-screen w-64 z-50 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-r border-cyan-500/20 shadow-2xl"
+            className="md:hidden fixed top-0 left-0 h-screen w-64 z-50 bg-zinc-950 border-r border-cyan-500/20 shadow-2xl"
           >
             <SidebarContent activeSection={activeSection} setActiveSection={setActiveSection} lang={lang} setLang={setLang} setIsOpen={setIsOpen} />
           </motion.div>
